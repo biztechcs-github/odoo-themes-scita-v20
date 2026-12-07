@@ -345,7 +345,9 @@ a.btn.request_for_quote_button#request_for_quote_button {
     background: rgba($primary, 0.03); @include sct-light-box(rgba($primary, 0.03), false);
 
     // Pages Megamenu: its page links carry 15px of their own on top of the column padding
-    .letter-spacing .dropdown-header > a {
+    // (not the Category Megamenu, menu_style_1: its headings - Bed, Lamp - lost the 15px their
+    // sub-category links keep and sat 15px left of them, against the panel edge)
+    &:not(.menu_style_1 > *) .letter-spacing .dropdown-header > a {
         padding-left: 0;
         padding-right: 0;
     }
