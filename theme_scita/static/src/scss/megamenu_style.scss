@@ -471,6 +471,12 @@ header {
 	}
 	.menu_style_2 {
 		.mega-dropdown-menu {
+			// the general mega-menu link rule (.letter-spacing .inline-block .dropdown-header a,
+			// display: inline-block !important) outranked the flex below, so a one-line name sat
+			// at the top of its two-line room and left a gap above its line
+			.letter-spacing .inline-block ul li.dropdown-header:not(.o_extra_menu_items *) > a {
+				display: flex !important;
+			}
 			.inline-block {
 				.dropdown-header {
 					border-bottom: 1px solid fade-out($dark-color, 0.5);

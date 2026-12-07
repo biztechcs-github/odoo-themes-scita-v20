@@ -3453,6 +3453,12 @@ body:has(.offcanvas.show, .offcanvas.showing) .ab-mob-view {
                     }
                 }
 
+                // Scita mega menus: their column headings keep the Scita spacing of the other
+                // headers; the 20px above left a ~35px gap between "Bed" and "Platform Beds"
+                &.mega-dropdown-menu .dropdown-header {
+                    padding: 0;
+                }
+
                 .categories {
                     color: darken($light-grey-color, 34%) !important;
                     font-size: 14px;
