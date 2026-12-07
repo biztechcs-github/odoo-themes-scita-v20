@@ -477,6 +477,33 @@ header {
 			.letter-spacing .inline-block ul li.dropdown-header:not(.o_extra_menu_items *) > a {
 				display: flex !important;
 			}
+			// desktop menu bar: the names, pictures and descriptions of a row share grid rows
+			// (subgrid), so the row's names take the height of its longest one and the pictures
+			// stay level without the fixed two-line room below, which left a gap above
+			// one-line names. Phone / side menus and the "+" list keep the fixed room.
+			@media (min-width: 992px) {
+				.row > .letter-spacing:not(.o_extra_menu_items *, .o_navbar_mobile *, .o_mega_menu_is_offcanvas *) {
+					display: grid;
+					grid-template-columns: repeat(6, minmax(0, 1fr)); // the template's col-sm-2 columns
+					> li.inline-block {
+						display: grid;
+						grid-row: span 3; // name, picture, description
+						grid-template-rows: subgrid;
+						grid-template-columns: minmax(0, 1fr);
+						width: auto;
+						max-width: none;
+						> ul {
+							display: contents;
+						}
+					}
+					li.dropdown-header {
+						margin-bottom: 0; // grid rows do not collapse margins: the picture's 15px is enough
+						> a {
+							min-height: 0;
+						}
+					}
+				}
+			}
 			.inline-block {
 				.dropdown-header {
 					border-bottom: 1px solid fade-out($dark-color, 0.5);
